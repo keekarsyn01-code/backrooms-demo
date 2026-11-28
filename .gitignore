@@ -1,0 +1,6 @@
+build/
+*.zip
+*.msi
+.vs/
+*.user
+screenshots/shot_*.bmp
