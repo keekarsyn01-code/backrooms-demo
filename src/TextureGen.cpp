@@ -200,7 +200,7 @@ GLuint CreateCarpet()
 GLuint CreateCeiling()
 {
     std::vector<std::uint8_t> pixels(kTextureSize * kTextureSize * 4);
-    const glm::vec3 base(0.71f, 0.69f, 0.59f);
+    const glm::vec3 base(0.82f, 0.80f, 0.72f);
     for (int y = 0; y < kTextureSize; ++y)
     {
         for (int x = 0; x < kTextureSize; ++x)

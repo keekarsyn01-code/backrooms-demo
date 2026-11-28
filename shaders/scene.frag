@@ -78,7 +78,7 @@ void main()
             float diffuse = max(dot(normal, lightDirection), 0.0);
             vec3 halfwayDirection = normalize(lightDirection + viewDirection);
             float specular = pow(max(dot(normal, halfwayDirection), 0.0), 32.0) * 0.035;
-            vec3 lightColor = vec3(1.0, 0.82, 0.42);
+            vec3 lightColor = vec3(1.0, 0.87, 0.58);
             color += (baseColor * diffuse * lightColor + specular * lightColor)
                 * attenuation * uLightBrightness[index] * 0.20;
         }
