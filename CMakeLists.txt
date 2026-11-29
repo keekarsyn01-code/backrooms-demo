@@ -23,6 +23,7 @@ add_executable(backrooms
     src/Layout.cpp
     src/MeshBuilder.cpp
     src/TextureGen.cpp
+    src/Minimap.cpp
     src/Screenshot.cpp
     src/Horror.cpp
     src/AmbientAudio.cpp

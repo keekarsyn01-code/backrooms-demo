@@ -11,7 +11,7 @@
 - 运行时合成的经典后室环境声：镇流器嗡鸣、低频空气噪声与轻微嘶声无缝循环。
 - 标题栏 FPS/相机坐标/种子，F2 BMP 截图。
 - 六项克制的低恐效果，均有独立开关。
-- 按后续需求，画面中**不显示小地图**。
+- 右上角俯视小地图：显示地板、走过的格子、黄色灯点和玩家朝向三角。
 
 六张验收截图位于 `screenshots/`：
 
@@ -97,12 +97,14 @@ build/Release/backrooms.exe --seed 20261128 --tour
     MeshBuilder.h/.cpp 地板、天花板、墙、灯板网格
     TextureGen.h/.cpp 运行时程序纹理
     AmbientAudio.h/.cpp 运行时合成的环境声
+    Minimap.h/.cpp    右上角俯视小地图
     Screenshot.h/.cpp 手动 BMP 写入与亮度统计
     Horror.h/.cpp     低恐设置与效果
     Shader.h          Shader 封装（作业提供）
     Camera.h          Camera 封装（作业提供，少量参数调整）
   shaders/
     scene.vert/.frag
+    minimap.vert/.frag
   screenshots/
     01_flat_corridor.bmp ... 06_lights_out.bmp
   third_party/
@@ -122,4 +124,4 @@ build/Release/backrooms.exe --seed 20261128 --tour
 
 ## 说明
 
-项目未使用游戏引擎、模型/场景加载库、图像加载库、GUI 库或第三方音频库。图片仅为验收截图，运行时不读取它们；环境声在内存中合成，不包含或读取 WAV/MP3 文件。按后续需求，项目不实现也不显示小地图。
+项目未使用游戏引擎、模型/场景加载库、图像加载库、GUI 库或第三方音频库。图片仅为验收截图，运行时不读取它们；环境声在内存中合成，不包含或读取 WAV/MP3 文件。

@@ -6,6 +6,7 @@
 #include "Horror.h"
 #include "Layout.h"
 #include "MeshBuilder.h"
+#include "Minimap.h"
 #include "Screenshot.h"
 #include "Shader.h"
 #include "TextureGen.h"
@@ -443,6 +444,9 @@ int main(int argc, char** argv)
     const std::string vertexPath = (resourceDirectory / "shaders/scene.vert").string();
     const std::string fragmentPath = (resourceDirectory / "shaders/scene.frag").string();
     Shader sceneShader(vertexPath.c_str(), fragmentPath.c_str());
+    Minimap minimap;
+    minimap.Initialize((resourceDirectory / "shaders/minimap.vert").string(),
+                       (resourceDirectory / "shaders/minimap.frag").string());
     SceneMeshes meshes;
     MeshBuilder::Build(layout, meshes);
     if (layout.lights.size() > 128)
@@ -460,6 +464,8 @@ int main(int argc, char** argv)
     std::vector<float> panelBrightness(128, 1.0f);
     std::vector<int> nearestLights(layout.lights.size());
     std::iota(nearestLights.begin(), nearestLights.end(), 0);
+    std::vector<bool> visited(static_cast<std::size_t>(Layout::kWidth * Layout::kHeight), false);
+    visited[static_cast<std::size_t>(layout.Index(layout.spawn.x, layout.spawn.y))] = true;
 
     const float spawnHeight = layout.HeightAtCellCenter(layout.spawn.x, layout.spawn.y);
     Camera camera(glm::vec3(layout.spawn.x + 0.5f, spawnHeight + 1.7f, layout.spawn.y + 0.5f),
@@ -529,6 +535,9 @@ int main(int argc, char** argv)
         Camera viewCamera = camera;
         viewCamera.Position.y += horror.ViewOffset().height;
         viewCamera.Position += viewCamera.Right * horror.ViewOffset().lateral;
+        const int playerCellX = std::clamp(static_cast<int>(std::floor(camera.Position.x)), 0, Layout::kWidth - 1);
+        const int playerCellZ = std::clamp(static_cast<int>(std::floor(camera.Position.z)), 0, Layout::kHeight - 1);
+        visited[static_cast<std::size_t>(layout.Index(playerCellX, playerCellZ))] = true;
 
         ++titleFrameCount;
         const float titleElapsed = currentTime - lastTitleUpdate;
@@ -605,6 +614,7 @@ int main(int argc, char** argv)
         glBindTexture(GL_TEXTURE_2D, lightTexture);
         meshes.light.Draw();
 
+        minimap.Render(layout, viewCamera, visited, width, height);
         if (tourMode && tourSceneTime >= tourScenes[tourIndex].captureTime)
         {
             const TourScene& scene = tourScenes[tourIndex];
@@ -652,6 +662,7 @@ int main(int argc, char** argv)
     TextureGen::Release(ceilingTexture);
     TextureGen::Release(lightTexture);
     ambientAudio.Stop();
+    minimap.Release();
     meshes.ReleaseAll();
     gCamera = nullptr;
     glfwDestroyWindow(window);
