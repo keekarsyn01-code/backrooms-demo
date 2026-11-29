@@ -25,9 +25,13 @@ add_executable(backrooms
     src/TextureGen.cpp
     src/Screenshot.cpp
     src/Horror.cpp
+    src/AmbientAudio.cpp
 )
 target_include_directories(backrooms PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(backrooms PRIVATE glfw glad glm opengl32)
+if(WIN32)
+    target_link_libraries(backrooms PRIVATE winmm)
+endif()
 
 if(MSVC)
     target_compile_options(backrooms PRIVATE /W4 /permissive- /utf-8)

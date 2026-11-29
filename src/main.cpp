@@ -2,6 +2,7 @@
 #include <GLFW/glfw3.h>
 
 #include "Camera.h"
+#include "AmbientAudio.h"
 #include "Horror.h"
 #include "Layout.h"
 #include "MeshBuilder.h"
@@ -474,6 +475,8 @@ int main(int argc, char** argv)
     glEnable(GL_DEPTH_TEST);
     HorrorSystem horror;
     horror.Initialize(layout, layout.actualSeed);
+    AmbientAudio ambientAudio;
+    ambientAudio.Start(layout.actualSeed);
     const std::vector<TourScene> tourScenes = BuildTour(layout);
     std::size_t tourIndex = 0;
     float tourSceneTime = 0.0f;
@@ -648,6 +651,7 @@ int main(int argc, char** argv)
     TextureGen::Release(carpetTexture);
     TextureGen::Release(ceilingTexture);
     TextureGen::Release(lightTexture);
+    ambientAudio.Stop();
     meshes.ReleaseAll();
     gCamera = nullptr;
     glfwDestroyWindow(window);

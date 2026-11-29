@@ -65,6 +65,11 @@ void main()
             float ceilingAO = mix(0.82, 1.0, smoothstep(0.0, 0.10, 1.0 - vUv.y));
             color *= floorAO * ceilingAO;
         }
+        else if (uSurface == 1)
+        {
+            // 荧光灯对吊顶的漫反射回弹，让米黄吊顶在低照度下仍可辨认。
+            color += baseColor * vec3(0.075, 0.072, 0.060);
+        }
         for (int index = 0; index < 16; ++index)
         {
             if (index >= uLightCount)
